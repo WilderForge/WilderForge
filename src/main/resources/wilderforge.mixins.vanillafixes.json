@@ -18,7 +18,9 @@
 		"OSUtilSecurityFixMixin",
 		"OverlandParticleRendererVanillaFixMixin",
 		"PortraitCardFixMixin",
+		"RigDetailsVanillaFixAccessor",
 		"ServerDataContextVanillaFixMixin",
+		"SkinBuilderVanillaFixMixin",
 		"SteamWorkshopUploadSecurityFixMixin"
 	]
 }
