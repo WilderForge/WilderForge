@@ -16,6 +16,7 @@ public class Descriptor {
 	//common types
 	public static final String STRING = "Ljava/lang/String;";
 	public static final String OBJECT = "Ljava/lang/Object;";
+	public static final String CLASS = "Ljava/lang/Class;";
 	public static final String FILE = "Ljava/io/File;";
 	public static final String PATH = "Ljava/nio/file/Path;";
 	public static final String GDX_ARRAY = "Lcom/badlogic/gdx/utils/Array;";
