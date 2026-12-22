@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.wildermods.wilderforge.api.mixins.v1.Cast;
 import com.wildermods.wilderforge.api.mixins.v1.Initializer;
+import com.wildermods.wilderforge.api.modLoadingV1.event.PreLaunchEvent;
 import com.wildermods.wilderforge.launch.WilderForge;
 import com.wildermods.wilderforge.launch.logging.GraphicalInfo;
 import com.wildermods.wilderforge.launch.logging.LoggerOverrider;
@@ -50,6 +51,16 @@ public class LegacyDesktopMixin {
 		aggregator.consumers.clear();
 		LoggerOverrider loggerOverrider = new LoggerOverrider(new FilteringConsumer.Filter());
 		aggregator.consumers.add(new LoggerOverrider(new FilteringConsumer.Filter()));
+	}
+	
+	@Inject(
+		at = @At(value = "RETURN"),
+		method = "initializeLogging()" + VOID,
+		require = 1,
+		allow = 1
+	)
+	private static void sendPreLaunchEvent(CallbackInfo c) {
+		WilderForge.MAIN_BUS.post(new PreLaunchEvent());
 	}
 	
 	@Inject(
